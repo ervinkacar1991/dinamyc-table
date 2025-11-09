@@ -1,5 +1,10 @@
 import { apiClient } from "./client";
-import type { User, Transaction, Product } from "../types";
+import type {
+  User,
+  Transaction,
+  Product,
+  DataResponse,
+} from "../../shared/types";
 
 export interface ListParams {
   page?: number;
@@ -8,15 +13,7 @@ export interface ListParams {
   sortOrder?: "asc" | "desc";
 }
 
-export interface DataResponse<T> {
-  data: T[];
-  pagination: {
-    page: number;
-    pageSize: number;
-    totalPages: number;
-    totalItems: number;
-  };
-}
+export type { DataResponse };
 
 function buildParams(params?: ListParams) {
   if (!params) return {};

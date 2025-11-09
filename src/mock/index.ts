@@ -7,7 +7,7 @@ export type {
     User,
     Transaction,
     Product
-} from './handlers'
+} from '../shared/types'
 
 export { handlers } from './handlers'
 export { worker } from './browser'

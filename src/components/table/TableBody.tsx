@@ -32,11 +32,12 @@ export const TableBody = <
   }
 
   return (
-    <tbody className="bg-white divide-y divide-gray-100">
+    <tbody className="bg-white divide-y divide-gray-100" role="rowgroup">
       {rows.map((row) => {
         return (
           <tr
             key={row.id}
+            role="row"
             className="hover:bg-gray-50/50 transition-colors duration-150 border-b border-gray-100 last:border-0"
           >
             {row.getVisibleCells().map((cell) => {
@@ -49,6 +50,7 @@ export const TableBody = <
               return (
                 <td
                   key={cell.id}
+                  role="gridcell"
                   className={`px-6 py-4 text-sm whitespace-nowrap ${
                     align === "right"
                       ? "text-right"

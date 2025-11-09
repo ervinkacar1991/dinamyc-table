@@ -17,6 +17,7 @@ import { TableHeader } from "./TableHeader";
 import { TablePagination } from "./TablePagination";
 import TableColumnError from "./state/TableColumnError";
 import TableColumnLoading from "./state/TableColumnLoading";
+import { DEFAULT_PAGE_SIZE } from "../../shared/constants";
 
 type DataTableProps = {
   title?: string;
@@ -35,7 +36,7 @@ export const DataTable = <
   dataUrl,
   initialSortBy = null,
   initialSortOrder = "asc",
-  initialPageSize = 10,
+  initialPageSize = DEFAULT_PAGE_SIZE,
 }: DataTableProps) => {
   const [sorting, setSorting] = useState<SortingState>(() => {
     if (initialSortBy) {

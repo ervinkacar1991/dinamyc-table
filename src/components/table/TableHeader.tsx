@@ -24,6 +24,14 @@ export const TableHeader = <T extends Record<string, unknown>>({
             return (
               <th
                 key={header.id}
+                role="columnheader"
+                aria-sort={
+                  sortDirection === "asc"
+                    ? "ascending"
+                    : sortDirection === "desc"
+                    ? "descending"
+                    : "none"
+                }
                 className={`px-6 py-4 text-xs font-semibold uppercase tracking-wider text-gray-700 whitespace-nowrap ${
                   align === "right"
                     ? "text-right"
@@ -40,6 +48,21 @@ export const TableHeader = <T extends Record<string, unknown>>({
                         header.column.getIsSorted() === "asc"
                       )
                     }
+                    aria-label={`Sort by ${flexRender(
+                      header.column.columnDef.header,
+                      header.getContext()
+                    )} ${
+                      sortDirection === "asc" ? "descending" : "ascending"
+                    }`}
+                    aria-pressed={!!sortDirection}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        header.column.toggleSorting(
+                          header.column.getIsSorted() === "asc"
+                        );
+                      }
+                    }}
                     className="group inline-flex items-center gap-2 transition-colors hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 rounded-md px-1 -mx-1"
                   >
                     <span className="select-none">

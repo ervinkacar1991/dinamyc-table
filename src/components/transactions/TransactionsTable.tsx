@@ -1,4 +1,5 @@
 import { DataTable } from "../table/DataTable";
+import { DEFAULT_PAGE_SIZE } from "../../shared/constants";
 
 export const TransactionsTable = () => {
   return (
@@ -8,7 +9,7 @@ export const TransactionsTable = () => {
       dataUrl="/api/transactions"
       initialSortBy="date"
       initialSortOrder="desc"
-      initialPageSize={10}
+      initialPageSize={DEFAULT_PAGE_SIZE}
     />
   );
 };

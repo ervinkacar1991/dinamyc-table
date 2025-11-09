@@ -19,5 +19,6 @@ export const useTableData = <T extends { id?: string | number }>(
         sortBy,
         sortOrder,
       }),
+    placeholderData: (previousData) => previousData,
   });
 };

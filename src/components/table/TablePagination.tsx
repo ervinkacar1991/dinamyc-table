@@ -1,17 +1,22 @@
+import { useId } from "react";
 import { type Table as TanStackTable } from "@tanstack/react-table";
-import type { PaginationInfo } from "../../utils/types";
+import type { PaginationInfo } from "../../shared/types";
+import { PAGE_SIZE_OPTIONS } from "../../shared/constants";
+import { cn } from "../../shared/utils/cn";
+import { buttonStyles } from "../../shared/styles/button";
 
 type TablePaginationProps<T> = {
   table: TanStackTable<T>;
   pagination: PaginationInfo;
-  pageSizeOptions?: number[];
+  pageSizeOptions?: readonly number[] | number[];
 };
 
 export const TablePagination = <T extends Record<string, unknown>>({
   table,
   pagination,
-  pageSizeOptions = [5, 10, 20, 50],
+  pageSizeOptions = PAGE_SIZE_OPTIONS,
 }: TablePaginationProps<T>) => {
+  const pageSizeSelectId = useId();
   const paginationState = table.getState().pagination;
   const pageSize = paginationState.pageSize;
   const pageIndex = paginationState.pageIndex;
@@ -32,18 +37,19 @@ export const TablePagination = <T extends Record<string, unknown>>({
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2">
           <label
-            htmlFor="page-size-select"
+            htmlFor={pageSizeSelectId}
             className="text-sm font-medium text-gray-700 whitespace-nowrap"
           >
             Items per page:
           </label>
           <select
-            id="page-size-select"
+            id={pageSizeSelectId}
             value={pageSize}
             onChange={(e) => {
               table.setPageSize(Number(e.target.value));
               table.setPageIndex(0);
             }}
+            aria-label="Items per page"
             className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:border-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
           >
             {pageSizeOptions.map((opt) => (
@@ -58,7 +64,9 @@ export const TablePagination = <T extends Record<string, unknown>>({
             type="button"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:border-gray-300"
+            aria-label="Go to previous page"
+            aria-disabled={!table.getCanPreviousPage()}
+            className={cn(buttonStyles.full)}
           >
             <svg
               className="w-4 h-4"
@@ -79,7 +87,9 @@ export const TablePagination = <T extends Record<string, unknown>>({
             type="button"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:border-gray-300"
+            aria-label="Go to next page"
+            aria-disabled={!table.getCanNextPage()}
+            className={cn(buttonStyles.full)}
           >
             Next
             <svg

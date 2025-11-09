@@ -4,15 +4,20 @@ type TableEmptyProps = {
 
 export const TableEmpty = ({ colSpan }: TableEmptyProps) => {
   return (
-    <tbody>
+    <tbody role="rowgroup">
       <tr>
         <td colSpan={colSpan} className="px-6 py-16 text-center">
-          <div className="flex flex-col items-center justify-center gap-2">
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex flex-col items-center justify-center gap-2"
+          >
             <svg
               className="w-10 h-10 text-gray-400"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
